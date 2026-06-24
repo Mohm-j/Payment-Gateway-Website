@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  /* custom Break points */
+  --breakpoint-*: initial;
+  --breakpoint-xs: 575px;
+  --breakpoint-sm: 768px;
+  --breakpoint-md: 992px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1400px;
+  /* Typography */
+  --font-outfit: Outfit, sans-serif;
+  --font-poppins: Poppins, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply font-poppins;
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply xs:max-w-135 mx-auto w-full px-4 sm:max-w-180 md:max-w-240 lg:max-w-285 xl:max-w-330;
+  }
+  p {
+    @apply leading-normal text-gray-400 md:text-lg;
+  }
+  .section {
+    @apply pt-30 md:pt-37.5;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-outfit leading-tight font-bold text-balance;
+  }
+  .subtitle {
+    @apply text-purple-500;
+  }
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+}
+
+@layer components {
+  button {
+    @apply cursor-pointer;
+  }
+  .primary-btn {
+    @apply rounded-[50px] bg-purple-400 px-8 py-4 text-center text-white transition-all hover:-translate-0.5 hover:bg-purple-700;
+  }
+  .secondary-btn {
+    @apply rounded-[50px] bg-white px-8 py-4 text-purple-500 shadow-sm transition-all hover:-translate-0.5 hover:shadow-md;
+  }
+}
+
+/* Header */
+
+.navbar {
+  @apply pointer-events-none absolute top-[140%] right-6 grid min-w-50 origin-top-right scale-50 gap-7 rounded-lg border border-gray-300 bg-white px-6 py-7 opacity-0 shadow-xl transition-all md:hidden;
+}
+.navbar.active {
+  @apply pointer-events-auto scale-100 opacity-100;
+}
